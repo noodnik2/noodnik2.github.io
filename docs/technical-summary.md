@@ -53,18 +53,18 @@ generated pagesaver/index.html) repeats the same skeleton:
 
 Recipes are in the [`justfile`](../justfile); run `just` to list them.
 
-| Path | Role |
-|---|---|
-| `_templates/<name>.html` | Forty page skeleton with one placeholder line, e.g. `<!-- pagesaver -->` |
-| `_vendor/<project>/` | Committed copies of other projects' build output, imported by `just import-<project>` |
-| `<name>/index.html` | Generated output; committed, because GitHub Pages publishes the branch as-is |
+| Path                                   | Role                                                                         |
+|----------------------------------------|------------------------------------------------------------------------------|
+| `_templates/<name>.html`               | Forty page skeleton with one `<!-- <name> -->` placeholder line              |
+| `_vendor/<name>/install-fragment.html` | Committed copy of another project's output (`just import-<name>`)            |
+| `<name>/index.html`                    | Generated output; committed, because GitHub Pages publishes the branch as-is |
 
-- `just build` replaces each placeholder line with the matching vendored fragment. It reads nothing outside
-  this repo, so it works on any clone.
+- `just build` replaces each template's placeholder line with its vendored fragment, and fails if the
+  fragment is missing. It reads nothing outside this repo, so it works on any clone.
 - `just import-pagesaver [dist]` is the only recipe that reads another repo (default
   `../incubator20/browser/pagesaver/dist`). Run it after a new pagesaver build, then `just build`.
-- `just check` rebuilds and fails if a generated page differs from what git has (staged, else committed).
-  It cannot see generated pages that were never added to git.
+- `just check` rebuilds and fails if a generated page was never added to git or differs from what git has
+  (staged, else committed).
 - `just serve` previews the site at http://localhost:8000 with Python's web server. Unlike GitHub, it serves
   `_`-prefixed files and doesn't render `.md` files; HTML pages look the same.
 - Edit templates, never generated pages; commit both.

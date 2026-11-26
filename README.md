@@ -39,5 +39,5 @@ just serve              # preview the site at http://localhost:8000 (Ctrl+C to s
 ```
 
 Edit the template in `_templates/`, never the generated page, and commit both. The
-[`check` workflow](.github/workflows/check.yml) runs `just check` on every push to `main`. See
-[the technical summary](docs/technical-summary.md) for details.
+[`check` workflow](.github/workflows/check.yml) runs `just check` on every push to `main` and
+on pull requests. See [the technical summary](docs/technical-summary.md) for details.
