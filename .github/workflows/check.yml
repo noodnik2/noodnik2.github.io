@@ -1,0 +1,17 @@
+# Verifies generated pages match their sources. Deployment itself is GitHub's built-in
+# "pages build and deployment" (Settings -> Pages -> Deploy from a branch: main, root).
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  generated-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: extractions/setup-just@v4
+      - run: just check

@@ -26,3 +26,18 @@ be put online on GitHub:
 
 - [test it out](./index.html)
 
+
+### Generated pages
+
+A few pages are generated with [`just`](https://github.com/casey/just) (run `just` to list the recipes):
+
+```sh
+just import-pagesaver   # copy pagesaver's install fragment into _vendor/ (only after a new pagesaver build)
+just build              # regenerate pages from _templates/ and _vendor/
+just check              # rebuild, then fail if a generated page differs from what git has
+just serve              # preview the site at http://localhost:8000 (Ctrl+C to stop)
+```
+
+Edit the template in `_templates/`, never the generated page, and commit both. The
+[`check` workflow](.github/workflows/check.yml) runs `just check` on every push to `main`. See
+[the technical summary](docs/technical-summary.md) for details.
