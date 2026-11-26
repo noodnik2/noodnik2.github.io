@@ -1,0 +1,8 @@
+# GitHub Pages runs Jekyll on this repo. No page uses Jekyll features; this file only keeps
+# repo-maintenance files off the published site. (Names starting with `_` or `.` are already excluded.)
+exclude:
+  - justfile
+  - README.md
+  - README-original.txt
+  - images/README.md
+  - docs/
