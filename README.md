@@ -1,5 +1,17 @@
 # Noodnik2's Corner
 
+> [!CAUTION]
+> **Generated files: never edit these by hand.** Your changes will be overwritten.
+>
+> | Generated file | Edit this instead |
+> | --- | --- |
+> | `pagesaver/index.html` | `_templates/pagesaver.html` (layout, styles) or pagesaver's own repo (the install content) |
+>
+> Then run `just build-vendored` and commit both files. They are committed on purpose: GitHub Pages
+> publishes `main` as-is and can't run `just`. Building them on GitHub instead was considered and
+> rejected (2026-12-20); see [Generated pages](docs/technical-summary.md#generated-pages) before
+> revisiting that.
+
 ## Credits
 
 I found and cloned this template [here](https://html5up.net/forty) due to its awesome look & feel.

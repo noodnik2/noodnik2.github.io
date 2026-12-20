@@ -4,6 +4,9 @@
 # `<!-- <name> -->` line that `build-vendored` replaces with `_vendor/<name>/install-fragment.html`
 # (copied in by `import-<name>`), writing `<name>/index.html`.
 # Edit templates, never the generated pages; commit both.
+#
+# GENERATED FILES (never edit by hand): pagesaver/index.html
+# They are committed on purpose; see "Generated pages" in docs/technical-summary.md.
 
 # List available recipes
 default:
@@ -44,7 +47,8 @@ check-vendored:
             echo "$page: missing (run 'just build-vendored')" >&2
             status=1
         elif ! diff -u "$page" "$tmp"; then
-            echo "$page: out of date (run 'just build-vendored')" >&2
+            echo "$page: out of date (run 'just build-vendored'; if you edited $page by hand," \
+                "move that change into $template first, or it will be lost)" >&2
             status=1
         fi
     done

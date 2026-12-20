@@ -72,6 +72,21 @@ Recipes are in the [`justfile`](../justfile); run `just` to list them.
   `_`-prefixed files and doesn't render `.md` files; HTML pages look the same.
 - Edit templates, never generated pages; commit both.
 
+### Why generated pages are committed (decided 2026-12-20)
+
+Storing generated output is redundant, but every way to avoid it costs more than it saves:
+
+- **Run `build-vendored` in `check.yml`:** doesn't work. GitHub's built-in Pages deploy is a separate
+  job that builds from the committed branch; files generated in the `check` job are discarded.
+- **Let Jekyll insert the fragment (`{% include %}`):** no workflow to own, but `just serve` would show
+  the raw include tag, so local preview needs a second, hand-kept renderer.
+- **Deploy through our own Actions workflow** (`build-vendored`, then `actions/jekyll-build-pages`):
+  one renderer everywhere, but we would own a deploy workflow, its action versions and a Pages
+  setting, and a broken step would block deploys.
+
+The redundancy is guarded instead: `check.yml` fails any push whose generated page doesn't match its
+template, and `.gitattributes` marks the page as generated on GitHub.
+
 Current generated pages:
 
 - **pagesaver/** — install page for the Page Saver bookmarklets. The fragment comes from pagesaver's
