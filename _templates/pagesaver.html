@@ -33,8 +33,20 @@
             text-transform: uppercase;
             white-space: nowrap;
         }
-        .pagesaver a.bookmarklet:hover {
+        .pagesaver a.bookmarklet:hover,
+        .pagesaver a.bookmarklet:focus,
+        .pagesaver a.bookmarklet:active {
             background-color: #9bf1ff;
+            color: #242943 !important; /* the theme forces a:hover/:active text to #9bf1ff */
+        }
+        .pagesaver a.bookmarklet {
+            -webkit-user-select: none;
+            user-select: none; /* a selection highlight would hide the label */
+        }
+        .pagesaver .drag-hint {
+            font-size: 0.8em;
+            margin-left: 0.75em;
+            opacity: 0.75;
         }
         .pagesaver summary {
             cursor: pointer;
